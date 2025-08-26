@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kertadiwangsa Web Dev - Jasa Pembuatan Website Profesional</title>
+    
+    <!-- Framework & Library CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/swiper@9.0.0/swiper-bundle.min.css" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. Variabel CSS & Reset Dasar
+           ========================================================================== */
+        :root {
+            --primary-blue: #4a86e8;
+            --light-blue: #a7c7f3;
+            --dark-blue: #1a56db;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --text-dark: #1f2937;
+            --gradient-start: #e0f2f7; /* Light blue for background */
+            --gradient-end: #cce7f0;   /* Slightly darker blue */
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.1);
+            --shadow-strong: rgba(0, 0, 0, 0.2);
+            --transition-speed: 0.4s;
+            --border-radius-lg: 15px;
+            --border-radius-sm: 10px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            font-size: 1rem; /* Base font size */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==========================================================================
+           2. Utilitas Umum & Animasi Dasar
+           ========================================================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--white);
+            margin: 40px auto;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: transform var(--transition-speed) ease-out, box-shadow var(--transition-speed) ease-out;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: clamp(2rem, 5vw, 2.8rem); /* Responsive font size */
+            font-weight: 700;
+            color: var(--text-dark);
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: var(--primary-blue);
+            border-radius: 3px;
+        }
+
+        /* Tombol CTA Umum */
+        .cta-button {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 5px 15px rgba(74, 134, 232, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(74, 134, 232, 0.6);
+            background: var(--dark-blue);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Keyframe Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(7deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px var(--light-blue); }
+            50% { box-shadow: 0 0 30px var(--light-blue); }
+            100% { box-shadow: 0 0 10px var(--light-blue); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Classes for applying animations */
+        .floating { animation: float 18s infinite ease-in-out; }
+        .glowing { animation: glow 3s ease-in-out infinite; }
+        .pulse { animation: pulse 2s ease-in-out infinite; }
+
+        /* ==========================================================================
+           3. Particle Background & Floating Elements
+           ========================================================================== */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(74, 134, 232, 0.15); /* Slightly more opaque */
+            backdrop-filter: blur(8px); /* Stronger blur */
+            z-index: 0;
+            animation: float 20s infinite ease-in-out;
+            box-shadow: 0 0 25px rgba(74, 134, 232, 0.4); /* Stronger shadow */
+            opacity: 0.8;
+        }
+        
+        .float-1 { width: 180px; height: 180px; top: 15%; left: 8%; animation-delay: 0s; animation-duration: 22s; }
+        .float-2 { width: 120px; height: 120px; bottom: 25%; right: 10%; animation-delay: -6s; animation-duration: 16s; }
+        .float-3 { width: 90px; height: 90px; top: 55%; left: 12%; animation-delay: -12s; animation-duration: 25s; }
+        .float-4 { width: 70px; height: 70px; top: 8%; right: 20%; animation-delay: -4s; animation-duration: 19s; background: rgba(167, 199, 243, 0.2); }
+        .float-5 { width: 140px; height: 140px; bottom: 8%; left: 18%; animation-delay: -9s; animation-duration: 17s; background: rgba(74, 134, 232, 0.1); }
+        .float-6 { width: 100px; height: 100px; top: 30%; right: 5%; animation-delay: -2s; animation-duration: 20s; background: rgba(167, 199, 243, 0.18); }
+        .float-7 { width: 60px; height: 60px; bottom: 15%; left: 30%; animation-delay: -15s; animation-duration: 14s; }
+
+        /* 3D Background Elements for Sections */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.1;
+            background: var(--primary-blue);
+            animation: float 20s infinite ease-in-out; 
+            filter: blur(10px); /* Soft blur for background elements */
+        }
+        .bg-element.square {
+            border-radius: 15%; /* Slightly rounded square */
+            transform: rotate(45deg);
+        }
+        .bg-element.triangle {
+            border-radius: 0;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        /* ==========================================================================
+           4. Hero Section
+           ========================================================================== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+            overflow: hidden;
+            padding: 20px 0;
+            z-index: 1;
+            border-radius: 0; /* No rounded corners for hero */
+            box-shadow: none; /* No shadow for hero */
+            margin: 0; /* No margin for hero */
+        }
+        
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--light-blue) 0%, transparent 70%);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 15px;
+        }
+        
+        .hero-headline {
+            font-size: clamp(2.5rem, 7vw, 3.8rem); /* Responsive font size */
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-subheadline {
+            font-size: clamp(1.2rem, 3vw, 1.6rem); /* Responsive font size */
+            margin-bottom: 2.5rem;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+        
+        /* 3D Object Container */
+        #object-3d {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35vw;
+            height: 35vw;
+            max-width: 500px;
+            max-height: 500px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Atom 3D Object Container */
+        #atom-3d {
+            position: absolute;
+            left: 5%;
+            bottom: 5%;
+            width: 15vw;
+            height: 15vw;
+            max-width: 200px;
+            max-height: 200px;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* ==========================================================================
+           5. Pricing Section
+           ========================================================================== */
+        #pricing {
+            background-color: var(--white);
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: all var(--transition-speed) ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            transform-style: preserve-3d;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+        
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px; /* Thicker top border */
+            background: var(--light-blue);
+            transition: background var(--transition-speed) ease;
+        }
+        
+        .pricing-card.popular::before {
+            background: var(--primary-blue);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-18px) rotateX(5deg); /* More dynamic hover */
+            border-color: var(--light-blue);
+            box-shadow: 0 25px 50px var(--shadow-medium);
+        }
+        
+        .pricing-card.popular {
+            border-color: var(--primary-blue);
+            transform: scale(1.08); /* More prominent popular card */
+            box-shadow: 0 30px 60px rgba(74, 134, 232, 0.35); /* Blue shadow for popular */
+        }
+        
+        .pricing-card.popular:hover {
+            transform: scale(1.08) translateY(-18px) rotateX(5deg);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+        
+        .price {
+            font-size: clamp(2.5rem, 6vw, 3rem); /* Responsive price font size */
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 20px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .price-features {
+            list-style: none;
+            margin: 25px 0;
+            flex-grow: 1;
+            text-align: left;
+            padding-left: 20px;
+        }
+        
+        .price-features li {
+            padding: 14px 0; /* More padding */
+            border-bottom: 1px dashed #e5e7eb;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .price-features li i {
+            color: var(--primary-blue);
+            margin-right: 15px; /* More space */
+            font-size: 1.3rem;
+            min-width: 25px; /* Ensure icon alignment */
+        }
+        .price-features li i.fa-times {
+            color: #dc3545;
+        }
+        
+        .price-button {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 16px 35px; /* Larger button */
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            width: 100%;
+            font-weight: 600;
+            margin-top: auto;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(74, 134, 232, 0.4);
+        }
+        
+        .price-button:hover {
+            background: var(--dark-blue);
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(74, 134, 232, 0.6);
+        }
+
+        /* ==========================================================================
+           6. Order Form Section
+           ========================================================================== */
+        #order {
+            background: var(--light-gray);
+        }
+        
+        .form-container {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transform-style: preserve-3d;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .form-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 45px var(--shadow-medium);
+        }
+        
+        .form-control, .form-select {
+            padding: 15px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 5px rgba(74, 134, 232, 0.35);
+            outline: none;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: block;
+            font-size: 1.1rem;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px; /* Increased gap */
+            margin: 25px 0;
+            justify-content: center;
+        }
+        
+        .payment-method {
+            flex: 1 1 calc(33% - 25px);
+            max-width: calc(33% - 25px);
+            text-align: center;
+            padding: 25px; /* More padding */
+            border: 2px solid #e5e7eb;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px; /* Ensure consistent height */
+        }
+        
+        .payment-method:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(74, 134, 232, 0.25);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--primary-blue);
+            background: rgba(74, 134, 232, 0.18); /* More prominent selected state */
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(74, 134, 232, 0.4);
+        }
+        
+        .payment-method i {
+            font-size: 3rem; /* Larger icon */
+            margin-bottom: 12px;
+            color: var(--dark-blue);
+            transition: color 0.3s ease;
+        }
+        .payment-method.selected i {
+            color: var(--primary-blue);
+        }
+        .payment-method p {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           7. About Section
+           ========================================================================== */
+        #about {
+            background-color: var(--white);
+        }
+
+        .profile-frame {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            margin: 0 auto;
+            perspective: 1000px;
+            max-width: 90%;
+            max-height: 90vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .profile-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother transition */
+            transform-origin: center top; /* Rotate from top */
+        }
+        
+        .profile-frame:hover .profile-card {
+            transform: rotateY(15deg) rotateX(8deg) scale(1.03); /* More pronounced 3D effect */
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 15px 35px var(--shadow-medium);
+            transition: box-shadow 0.3s ease;
+        }
+        .profile-frame:hover .profile-image {
+            box-shadow: 0 20px 45px var(--shadow-strong);
+        }
+        
+        .profile-hanger {
+            position: absolute;
+            top: -25px; /* Adjusted position */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px; /* Larger hanger */
+            height: 25px;
+            background: #c0c0c0;
+            border-radius: 50% 50% 0 0;
+            z-index: 1;
+            box-shadow: 0 -3px 5px rgba(0,0,0,0.1);
+        }
+        
+        .profile-string {
+            position: absolute;
+            top: -50px; /* Adjusted position */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px; /* Thicker string */
+            height: 50px;
+            background: linear-gradient(to bottom, transparent 0%, #a0a0a0 100%);
+            z-index: 0;
+        }
+
+        #about h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+        #about p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        #about .text-muted {
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        /* ==========================================================================
+           8. Portfolio & Certificates Sections
+           ========================================================================== */
+        #portfolio, #certificates {
+            background-color: var(--light-gray);
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            margin-bottom: 30px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-20px) rotateX(7deg);
+            box-shadow: 0 30px 60px var(--shadow-strong);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 300px; /* Taller images */
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85); /* Darker, more opaque overlay */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.5s ease;
+            padding: 20px;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .project-card:hover .project-image {
+            transform: scale(1.2); /* More zoom */
+        }
+
+        .project-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+        
+        .preview-button {
+            color: white;
+            border: 2px solid white;
+            padding: 14px 35px; /* Larger button */
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .preview-button:hover {
+            background: white;
+            color: var(--primary-blue);
+            transform: scale(1.08);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+        
+        .certificate-slide {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background-color: var(--white);
+        }
+        
+        .certificate-slide:hover {
+            transform: translateY(-15px) rotateY(7deg);
+            box-shadow: 0 20px 45px var(--shadow-medium);
+        }
+        
+        .certificate-image {
+            width: 100%;
+            height: 350px; /* Taller image */
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .certificate-slide:hover .certificate-image {
+            transform: scale(1.08);
+        }
+
+        /* Swiper Navigation & Pagination */
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--primary-blue) !important;
+            font-size: 2.5rem !important;
+            width: 50px !important;
+            height: 50px !important;
+            background-color: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            background-color: var(--primary-blue);
+            color: white !important;
+            box-shadow: 0 8px 20px rgba(74, 134, 232, 0.4);
+        }
+        .swiper-button-next::after, .swiper-button-prev::after {
+            font-size: 1.5rem !important;
+        }
+        .swiper-pagination-bullet {
+            background-color: var(--light-blue) !important;
+            opacity: 0.7 !important;
+            transition: all 0.3s ease;
+        }
+        .swiper-pagination-bullet-active {
+            background-color: var(--primary-blue) !important;
+            opacity: 1 !important;
+            transform: scale(1.2);
+        }
+
+        /* ==========================================================================
+           9. Footer
+           ========================================================================== */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 60px 0 30px;
+            position: relative;
+            overflow: hidden;
+            border-top-left-radius: var(--border-radius-lg);
+            border-top-right-radius: var(--border-radius-lg);
+            margin-top: 40px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+        }
+        
+        footer h4, footer h5 {
+            color: var(--light-blue);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        footer p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+        }
+        footer p i {
+            color: var(--primary-blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px; /* Increased gap */
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .social-icon {
+            width: 55px; /* Larger icons */
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2); /* More visible background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.8rem; /* Larger icon size */
+            color: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .social-icon:hover {
+            background: var(--primary-blue);
+            transform: translateY(-10px) rotate(20deg); /* More dynamic hover */
+            box-shadow: 0 8px 20px rgba(74, 134, 232, 0.6);
+        }
+        
+        /* ==========================================================================
+           10. Loading & Success Messages
+           ========================================================================== */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98); /* More opaque */
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            backdrop-filter: blur(8px); /* Stronger blur */
+            transition: opacity 0.3s ease;
+            opacity: 0; /* Start hidden */
+        }
+        .loader.show {
+            opacity: 1;
+            display: flex;
+        }
+        
+        .loader-spinner {
+            width: 70px; /* Larger spinner */
+            height: 70px;
+            border: 8px solid var(--light-blue);
+            border-top: 8px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .loader p {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 20px 50px var(--shadow-strong);
+            z-index: 10000;
+            text-align: center;
+            max-width: 95%;
+            width: 500px; /* Wider */
+            animation: fadeInScale 0.4s ease-out forwards;
+            opacity: 0; /* Start hidden */
+        }
+        .success-message.show {
+            opacity: 1;
+            display: block;
+        }
+        
+        .success-icon {
+            font-size: 80px; /* Larger icon */
+            color: #4CAF50;
+            margin-bottom: 25px;
+            animation: bounceIn 0.9s ease-out;
+        }
+
+        .success-message h3 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .success-message p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* ==========================================================================
+           11. Responsive Adjustments (Media Queries)
+           ========================================================================== */
+        @media (max-width: 1200px) {
+            .hero-headline { font-size: clamp(2.2rem, 6vw, 3.2rem); }
+            .hero-subheadline { font-size: clamp(1rem, 2.5vw, 1.4rem); }
+            #object-3d { width: 40vw; height: 40vw; }
+            #atom-3d { width: 18vw; height: 18vw; }
+            .section-title { font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
+            .price { font-size: clamp(2.2rem, 5.5vw, 2.8rem); }
+            .pricing-card, .form-container, .project-card, .certificate-slide {
+                padding: 30px 25px;
+            }
+            .payment-method {
+                flex: 1 1 calc(50% - 20px); /* 2 columns on medium screens */
+                max-width: calc(50% - 20px);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            section { padding: 80px 0; margin: 30px auto; }
+            .hero-headline { font-size: clamp(2rem, 6vw, 2.8rem); }
+            .hero-subheadline { font-size: clamp(0.9rem, 2.2vw, 1.2rem); }
+            #object-3d {
+                width: 55vw; height: 55vw;
+                right: 5%; top: 60%; transform: translateY(-50%);
+            }
+            #atom-3d {
+                width: 22vw; height: 22vw;
+                left: 3%; bottom: 3%;
+            }
+            .pricing-card.popular { transform: scale(1); }
+            .pricing-card.popular:hover { transform: translateY(-15px); }
+            .payment-methods { gap: 20px; }
+            .payment-method {
+                flex: 1 1 calc(50% - 20px);
+                max-width: calc(50% - 20px);
+            }
+            .project-image, .certificate-image { height: 250px; }
+            .swiper-button-next, .swiper-button-prev {
+                font-size: 2rem !important;
+                width: 40px !important;
+                height: 40px !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-headline, .hero-subheadline, .hero-content { text-align: center; }
+            .cta-button { margin: 0 auto; display: block; }
+            
+            #object-3d {
+                position: relative;
+                right: auto; top: auto; transform: none;
+                width: 70vw; height: 70vw;
+                margin: 40px auto;
+            }
+            #atom-3d { display: none; } /* Hide atom on smaller screens */
+            
+            .section-title { font-size: clamp(1.6rem, 5vw, 2.2rem); margin-bottom: 50px; }
+            .floating-element { display: none; } /* Hide floating elements on small screens */
+            .form-container { padding: 30px; }
+            .profile-frame { margin-bottom: 40px; }
+            .payment-methods { flex-direction: column; gap: 15px; }
+            .payment-method { flex: 1 1 100%; max-width: 100%; } /* Single column */
+            .project-image, .certificate-image { height: 200px; }
+            .project-title { font-size: 1.5rem; }
+            .preview-button { padding: 10px 25px; font-size: 0.9rem; }
+            .social-icon { width: 45px; height: 45px; font-size: 1.4rem; }
+        }
+        
+        @media (max-width: 576px) {
+            section { padding: 50px 0; margin: 20px auto; }
+            .hero-headline { font-size: clamp(1.5rem, 6vw, 1.8rem); }
+            .cta-button { padding: 12px 30px; font-size: 1rem; }
+            .section-title { font-size: clamp(1.4rem, 5vw, 1.8rem); margin-bottom: 30px; }
+            .pricing-card { padding: 25px 15px; }
+            .price { font-size: clamp(2rem, 6vw, 2.5rem); }
+            .price-features li { font-size: 1rem; padding: 10px 0; }
+            .price-features li i { margin-right: 10px; font-size: 1.1rem; }
+            .profile-frame { width: 250px; height: 300px; }
+            .project-image, .certificate-image { height: 160px; }
+            .form-container { padding: 20px; }
+            .form-control, .form-select { padding: 12px 15px; font-size: 1rem; margin-bottom: 15px; }
+            .payment-method { padding: 20px; min-height: 100px; }
+            .payment-method i { font-size: 2.5rem; margin-bottom: 10px; }
+            .payment-method p { font-size: 1rem; }
+            footer { padding: 40px 0 20px; }
+            footer h4, footer h5 { font-size: 1.3rem; margin-bottom: 15px; }
+            footer p { font-size: 0.9rem; }
+            .social-icon { width: 40px; height: 40px; font-size: 1.2rem; }
+            .loader-spinner { width: 50px; height: 50px; border-width: 5px; }
+            .loader p { font-size: 1.1rem; margin-top: 15px; }
+            .success-message { padding: 30px; width: 350px; }
+            .success-icon { font-size: 60px; margin-bottom: 20px; }
+            .success-message h3 { font-size: 1.6rem; margin-bottom: 10px; }
+            .success-message p { font-size: 1rem; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+        <p class="mt-3">Mengirim pesanan...</p>
+    </div>
+    
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Pesanan Terkirim!</h3>
+        <p>Saya akan segera menghubungi Anda via WhatsApp untuk konfirmasi dan detail selanjutnya.</p>
+        <button class="cta-button mt-3" onclick="closeSuccessMessage()">Tutup</button>
+    </div>
+
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+    
+    <!-- 3D Floating Elements (More of them) -->
+    <div class="floating-element float-1"></div>
+    <div class="floating-element float-2"></div>
+    <div class="floating-element float-3"></div>
+    <div class="floating-element float-4"></div>
+    <div class="floating-element float-5"></div>
+    <div class="floating-element float-6"></div>
+    <div class="floating-element float-7"></div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content"> <!-- Adjusted column width -->
+                    <h1 class="hero-headline" data-aos="fade-right" data-aos-delay="200">
+                        <span class="typed-text"></span>
+                        <span class="cursor">&nbsp;</span>
+                    </h1>
+                    <p class="hero-subheadline" data-aos="fade-right" data-aos-delay="400">Jasa pembuatan website modern dan responsif oleh Farhan Kertadiwangsa. Solusi digital terjangkau untuk bisnis dan personal branding Anda.</p>
+                    <a href="#pricing" class="cta-button" data-aos="fade-up" data-aos-delay="600">Lihat Paket & Harga</a>
+                </div>
+            </div>
+        </div>
+        <div id="object-3d"></div>
+        <div id="atom-3d"></div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <!-- Background Elements for Pricing -->
+        <div class="bg-element" style="width: 300px; height: 300px; top: 10%; left: -150px;"></div>
+        <div class="bg-element square" style="width: 200px; height: 200px; bottom: 20%; right: -100px;"></div>
+        <div class="bg-element triangle" style="width: 150px; height: 150px; top: 40%; right: -75px; opacity: 0.08;"></div>
+        
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Paket Layanan</h2>
+            <div class="row justify-content-center">
+                <!-- Paket Starter -->
+                <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card">
+                        <h3>Paket Starter</h3>
+                        <div class="price">RP Mulai dari 10k-180k</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> Landing Page 1 Halaman</li>
+                            <li><i class="fas fa-check"></i> Desain Responsif</li>
+                            <li><i class="fas fa-check"></i> Hosting gratis</li>
+                            <li><i class="fas fa-check"></i> Revisi sepuasnya</li>
+                            <li><i class="fas fa-times" style="color: #dc3545;"></i>prioritas</li>
+                            <li><i class="fas fa-times" style="color: #dc3545;"></i> Super cepat estimasi 4-8 jam</li>
+                        </ul>
+                        <button class="price-button" onclick="selectPackage('starter')">Pesan Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Paket Bisnis -->
+                <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-card popular">
+                        <span class="badge bg-primary position-absolute top-0 end-0 m-3">Paling Populer</span>
+                        <h3>Paket Bisnis</h3>
+                        <div class="price">Mulai dari RP 180k-370k</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> Website hingga 5 Halaman</li>
+                            <li><i class="fas fa-check"></i> Desain Responsif</li>
+                            <li><i class="fas fa-check"></i> Gratis Domain my.id</li>
+                            <li><i class="fas fa-check"></i> Integrasi Sosmed</li>
+                            <li><i class="fas fa-check"></i> Revisi sepuasnya</li>
+                            <li><i class="fas fa-check"></i>diskon 35%</li>
+                        </ul>
+                        <button class="price-button" onclick="selectPackage('bisnis')">Pesan Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Paket Pro -->
+                <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card">
+                        <h3>Paket Pro</h3>
+                        <div class="price">Mulai dari Rp 370k-500k</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> Website Kompleks (Toko Online/Sistem Kustom)</li>
+                            <li><i class="fas fa-check"></i> Desain Premium</li>
+                            <li><i class="fas fa-check"></i> Gratis Domain .id</li>
+                            <li><i class="fas fa-check"></i>Project apa pun paling lama 2 hari</li>
+                            <li><i class="fas fa-check"></i> Revisi Tanpa Batas</li>
+                            <li><i class="fas fa-check"></i> Support Prioritas</li>
+                        </ul>
+                        <button class="price-button" onclick="selectPackage('pro')">Pesan Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order">
+        <!-- Background Elements for Order Form -->
+        <div class="bg-element square" style="width: 250px; height: 250px; top: 15%; right: -125px;"></div>
+        <div class="bg-element" style="width: 150px; height: 150px; bottom: 25%; left: -75px;"></div>
+        <div class="bg-element triangle" style="width: 100px; height: 100px; top: 70%; right: 5%; opacity: 0.07;"></div>
+        
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Pesan Sekarang</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="form-container" data-aos="zoom-in" data-aos-delay="100">
+                        <form id="order-form">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="name" placeholder="Nama Lengkap Anda" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="whatsapp" class="form-label">Nomor WhatsApp Aktif</label>
+                                <input type="tel" class="form-control" id="whatsapp" placeholder="Contoh: 62823..." required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Alamat Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Alamat Email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="package" class="form-label">Pilih Paket</label>
+                                <select class="form-select" id="package" required>
+                                    <option value="">Pilih Paket</option>
+                                    <option value="starter">Starter - Rp 10.000 - 180.000</option>
+                                    <option value="bisnis">Bisnis - Rp 180.000 - 370.000</option>
+                                    <option value="pro">Pro - Rp 370.000 - 500.000</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Pilih Metode Pembayaran:</label>
+                                <div class="payment-methods">
+                                    <div class="payment-method" data-method="dana" onclick="selectPayment('dana')">
+                                        <i class="fas fa-wallet"></i>
+                                        <p>DANA</p>
+                                    </div>
+                                    <div class="payment-method" data-method="ovo" onclick="selectPayment('ovo')">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <p>OVO</p>
+                                    </div>
+                                    <div class="payment-method" data-method="gopay" onclick="selectPayment('gopay')">
+                                        <i class="fas fa-qrcode"></i>
+                                        <p>GOPAY</p>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="payment-method" required>
+                            </div>
+                            <button type="submit" class="price-button w-100">Kirim Pesanan Sekarang</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Tentang Saya</h2>
+            <div class="row align-items-center flex-column-reverse flex-md-row"> <!-- Reverse order on small screens -->
+                <div class="col-md-4 text-center" data-aos="fade-right" data-aos-delay="100">
+                 
+                    </div>
+                </div>
+                <div class="col-md-8" data-aos="fade-left" data-aos-delay="300">
+                    <h3>Farhan Kertadiwangsa</h3>
+                    <p class="text-muted">13 Tahun | Web Developer & Spesialis Front-End</p>
+                    <p class="mt-4">Saya adalah seorang developer otodidak dengan pengalaman belajar intensif selama 4 tahun. Memiliki hasrat mendalam pada teknologi web dan spesialisasi dalam membangun antarmuka pengguna yang dinamis, responsif, dan modern. Menguasai berbagai framework canggih untuk mewujudkan website impian Anda menjadi kenyataan.</p>
+                    <p>Saya percaya bahwa setiap bisnis, besar maupun kecil, berhak memiliki kehadiran online yang kuat dan menarik. Dengan fokus pada desain yang intuitif dan performa yang optimal, saya siap membantu Anda mencapai tujuan digital Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <!-- Background Elements for Portfolio -->
+        <div class="bg-element" style="width: 200px; height: 200px; top: 5%; left: -100px; opacity: 0.08;"></div>
+        <div class="bg-element square" style="width: 120px; height: 120px; bottom: 10%; right: -60px; opacity: 0.05;"></div>
+
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">PROJECT KAMI</h2>
+            <div class="row" id="portfolio-container">
+                <!-- Portfolio items will be loaded dynamically -->
+                <div class="col-12 text-center py-5">
+                    <p class="lead text-muted">Proyek-proyek terbaru akan segera ditampilkan di sini. Nantikan!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates">
+        <!-- Background Elements for Certificates -->
+        <div class="bg-element triangle" style="width: 180px; height: 180px; top: 15%; right: -90px; opacity: 0.09;"></div>
+        <div class="bg-element" style="width: 100px; height: 100px; bottom: 5%; left: -50px; opacity: 0.06;"></div>
+
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Sertifikat & Keahlian</h2>
+            <div class="swiper certificate-swiper" data-aos="fade-up" data-aos-delay="100">
+                <div class="swiper-wrapper" id="certificates-container">
+                    <!-- Certificates will be loaded dynamically -->
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Background Elements for Footer -->
+        <div class="bg-element" style="width: 200px; height: 200px; top: 10%; left: -100px; opacity: 0.05;"></div>
+        <div class="bg-element square" style="width: 150px; height: 150px; bottom: 20%; right: -75px; opacity: 0.03;"></div>
+        
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <h4>Kertadiwangsa Web Dev</h4>
+                    <p>Membangun website impian Anda dengan teknologi terkini.</p>
+                    <p>Fokus pada desain responsif, performa tinggi, dan pengalaman pengguna yang luar biasa.</p>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <h5>Kontak</h5>
+                    <p><i class="fas fa-envelope me-2"></i> farhankertadiwangsa@gmail.com</p>
+                    <p><i class="fas fa-phone me-2"></i> +62 823-3647-9077</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Indonesia</p>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h5>Ikuti Saya</h5>
+                    <div class="social-icons">
+                        <a href="https://wa.me/6282336479077" target="_blank" class="social-icon" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://t.me/farhankertadiwangsa" target="_blank" class="social-icon" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="tel:+6282336479077" class="social-icon" aria-label="Phone"><i class="fas fa-phone"></i></a>
+                        <a href="https://github.com/farhankertadiwangsa" target="_blank" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4" data-aos="fade-up" data-aos-delay="300">
+                <p>© 2025 Farhan Kertadiwangsa. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollToPlugin.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9.0.0/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tilt.js/1.2.1/tilt.jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        // ==========================================================================
+        // KONFIGURASI DATA
+        // ==========================================================================
+
+        // KONFIGURASI DATA SERTIFIKAT
+        // Edit array ini untuk menambah/mengubah sertifikat
+        // Maksimal 10 sertifikat
+        // Jika tidak ingin menampilkan semua 10, cukup hapus atau kosongkan URL-nya
+        const certificates = [
+            "https://files.catbox.moe/guck43.jpg",  // Sertifikat 1
+            "https://files.catbox.moe/ddwxbh.png",  // Sertifikat 2
+            "https://files.catbox.moe/n14px8.png",  // Sertifikat 3
+            "https://files.catbox.moe/8kzwjd.png",  // Sertifikat 4
+            "", // Example 5
+            "", // Example 6
+            "",  // Sertifikat 7
+            "",  // Sertifikat 8
+            "",  // Sertifikat 9
+            ""   // Sertifikat 10
+        ];
+
+        // KONFIGURASI DATA PROYEK
+        // Edit array ini untuk menambah/mengubah proyek
+        // Maksimal 10 proyek
+        // Jika tidak ingin menampilkan semua 10, cukup hapus atau kosongkan objeknya
+        const projects = [
+            { thumbnail: "https://files.catbox.moe/pcwdm7.jpg", title: "KYNAY OS", link: "https://kynay-prime.vercel.app" },
+            { thumbnail: "https://files.catbox.moe/br0n86.jpg", title: "Ali Store E-commerce", link: "https://ali-store.vercel.app/" },
+            { thumbnail: "", title: "", link: "#" },
+            { thumbnail: "", title: "", link: "#" },
+            { thumbnail: "", title: "", link: "#" },
+            { thumbnail: "", title: "", link: "" },
+            { thumbnail: "", title: "", link: "" },
+            { thumbnail: "", title: "", link: "" },
+            { thumbnail: "", title: "", link: "" },
+            { thumbnail: "", title: "", link: "" }
+        ];
+
+        // KONFIGURASI BOT TELEGRAM
+        const BOT_TOKEN = '7996219854:AAGVE0xjPdAcUuxfonYsuuoIgLsaFRJtx5k'; // Ganti dengan BOT_TOKEN Anda
+        const CHAT_ID = '7221161888'; // Ganti dengan CHAT_ID Anda
+
+        // ==========================================================================
+        // INISIALISASI & FUNGSI UTAMA
+        // ==========================================================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inisialisasi AOS (Animate On Scroll)
+            AOS.init({
+                duration: 1200, // Durasi animasi lebih panjang
+                once: true,    // Animasi hanya berjalan sekali
+                offset: 150,   // Mulai animasi lebih awal
+                easing: 'ease-out-cubic' // Easing yang lebih halus
+            });
+            
+            // Inisialisasi Typed.js untuk efek ketik pada headline
+            new Typed('.typed-text', {
+                strings: ['Bangun Website Impian Anda.', 'Cepat, Aman, Profesional.', 'Solusi Digital Terbaik.', 'Desain Modern & Responsif.'],
+                typeSpeed: 70,
+                backSpeed: 40,
+                backDelay: 2500, // Jeda lebih lama sebelum mengetik ulang
+                loop: true,
+                showCursor: true,
+                cursorChar: '|',
+            });
+            
+            // Inisialisasi Three.js untuk objek 3D utama dan Atom
+            initThreeJSObject();
+            initThreeJSAtom();
+            
+            // Inisialisasi Tilt.js pada kartu interaktif
+            $('.pricing-card, .project-card, .certificate-slide, .profile-card').tilt({
+                scale: 1.07, // Skala lebih besar
+                glare: true,
+                maxGlare: 0.3, // Glare lebih terlihat
+                perspective: 1200, // Perspektif lebih dalam
+                speed: 800, // Kecepatan transisi lebih cepat
+                transition: true,
+                axis: null // Tilt pada kedua sumbu
+            });
+            
+            // Inisialisasi Swiper untuk sertifikat
+            const certSwiper = new Swiper('.certificate-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 30, // Jarak antar slide lebih besar
+                loop: true,
+                autoplay: {
+                    delay: 3500, // Auto play lebih lambat
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                breakpoints: {
+                    640: { slidesPerView: 2, spaceBetween: 40 },
+                    1024: { slidesPerView: 3, spaceBetween: 50 },
+                }
+            });
+            
+            // Event listener untuk submit form
+            document.getElementById('order-form').addEventListener('submit', handleFormSubmit);
+            
+            // Muat konten dinamis (portofolio dan sertifikat)
+            loadPortfolioItems();
+            loadCertificates();
+            
+            // Inisialisasi particles.js
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 100, density: { enable: true, value_area: 1000 } }, // Lebih banyak partikel
+                    color: { value: "#4a86e8" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.6, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false } }, // Animasi opacity
+                    size: { value: 4, random: true, anim: { enable: true, speed: 40, size_min: 0.1, sync: false } }, // Animasi ukuran
+                    line_linked: {
+                        enable: true,
+                        distance: 180, // Jarak link lebih jauh
+                        color: "#4a86e8",
+                        opacity: 0.5,
+                        width: 1.2 // Garis lebih tebal
+                    },
+                    move: {
+                        enable: true,
+                        speed: 3, // Kecepatan gerak lebih cepat
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false,
+                        attract: { enable: false, rotateX: 600, rotateY: 1200 }
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" }, // Mode repulse pada hover
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    },
+                    modes: {
+                        grab: { distance: 200, line_linked: { opacity: 1 } },
+                        bubble: { distance: 400, size: 40, duration: 2, opacity: 8, speed: 3 },
+                        repulse: { distance: 150, duration: 0.4 }, // Jarak repulse
+                        push: { particles_nb: 4 },
+                        remove: { particles_nb: 2 }
+                    }
+                },
+                retina_detect: true
+            });
+
+            // Smooth scroll untuk anchor links menggunakan GSAP ScrollToPlugin
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    gsap.to(window, {duration: 1.2, scrollTo: targetId, ease: "power3.out"}); // Easing yang lebih halus
+                });
+            });
+
+            // Animasi GSAP untuk elemen latar belakang
+            gsap.utils.toArray(".bg-element").forEach(element => {
+                gsap.to(element, {
+                    y: "+=50", // Gerak vertikal
+                    x: "+=30", // Gerak horizontal
+                    rotation: 360, // Rotasi
+                    scale: 1.1, // Skala
+                    ease: "sine.inOut",
+                    duration: gsap.utils.random(15, 25),
+                    repeat: -1,
+                    yoyo: true,
+                    delay: gsap.utils.random(0, 5)
+                });
+            });
+        });
+        
+        // ==========================================================================
+        // FUNGSI THREE.JS (3D Objects)
+        // ==========================================================================
+
+        // Inisialisasi Three.js untuk objek 3D utama (di Hero Section)
+        function initThreeJSObject() {
+            const container = document.getElementById('object-3d');
+            if (!container) return;
+            
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            // Material dengan efek kaca/transparan yang lebih kompleks
+            const material = new THREE.MeshPhysicalMaterial({
+                color: 0x4a86e8,
+                metalness: 0.2, // Sedikit metalik
+                roughness: 0.1, // Sangat halus
+                transmission: 0.95, // Sangat transparan (efek kaca)
+                transparent: true,
+                opacity: 0.8, // Opasitas keseluruhan
+                clearcoat: 1.0, // Lapisan bening
+                clearcoatRoughness: 0.05, // Lapisan bening sangat halus
+                ior: 1.5, // Index of refraction (untuk efek kaca)
+                reflectivity: 0.5 // Reflektivitas
+            });
+            
+            // Geometri yang lebih bervariasi
+            const geometries = [
+                new THREE.BoxGeometry(1.5, 1.5, 1.5),
+                new THREE.SphereGeometry(1.2, 64, 64), // Sphere lebih halus
+                new THREE.TorusGeometry(1, 0.4, 16, 100), // Bentuk Torus
+                new THREE.OctahedronGeometry(1.3) // Bentuk Octahedron
+            ];
+            
+            const objects = [];
+            const group = new THREE.Group();
+
+            // Tambahkan beberapa objek ke dalam grup
+            for (let i = 0; i < 3; i++) {
+                const geometry = geometries[Math.floor(Math.random() * geometries.length)];
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(
+                    (Math.random() - 0.5) * 2,
+                    (Math.random() - 0.5) * 2,
+                    (Math.random() - 0.5) * 2
+                );
+                mesh.rotation.set(
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI
+                );
+                group.add(mesh);
+                objects.push(mesh);
+            }
+            
+            scene.add(group);
+            
+            // Pencahayaan yang lebih dinamis
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight1 = new THREE.DirectionalLight(0xffffff, 1.2);
+            directionalLight1.position.set(5, 5, 5).normalize();
+            scene.add(directionalLight1);
+
+            const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight2.position.set(-5, -5, -5).normalize();
+            scene.add(directionalLight2);
+            
+            const pointLight = new THREE.PointLight(0x4a86e8, 1.5, 100); // Cahaya biru
+            pointLight.position.set(2, 2, 2);
+            scene.add(pointLight);
+
+            const pointLight2 = new THREE.PointLight(0xa7c7f3, 1, 100); // Cahaya biru muda
+            pointLight2.position.set(-2, -2, -2);
+            scene.add(pointLight2);
+            
+            camera.position.z = 5;
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                group.rotation.x += 0.003;
+                group.rotation.y += 0.005;
+                
+                objects.forEach(obj => {
+                    obj.rotation.x += 0.002;
+                    obj.rotation.y += 0.003;
+                });
+
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+
+        // Inisialisasi Three.js untuk objek Atom 3D
+        function initThreeJSAtom() {
+            const container = document.getElementById('atom-3d');
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            // Core (Nucleus)
+            const coreGeometry = new THREE.SphereGeometry(0.5, 32, 32);
+            const coreMaterial = new THREE.MeshPhongMaterial({ color: 0x1a56db, emissive: 0x0a2b6e, emissiveIntensity: 0.5 });
+            const core = new THREE.Mesh(coreGeometry, coreMaterial);
+            scene.add(core);
+
+            // Electrons and Orbits
+            const electronMaterial = new THREE.MeshPhongMaterial({ color: 0xa7c7f3, emissive: 0x5378b3, emissiveIntensity: 0.8 });
+            const orbitMaterial = new THREE.LineBasicMaterial({ color: 0x4a86e8, transparent: true, opacity: 0.4, linewidth: 2 }); // Garis orbit lebih tebal
+
+            const orbits = [];
+            const electrons = [];
+
+            // Orbit 1
+            const orbit1Radius = 1.2;
+            const orbit1Geometry = new THREE.TorusGeometry(orbit1Radius, 0.02, 16, 100); // Torus untuk orbit
+            const orbit1 = new THREE.Mesh(orbit1Geometry, orbitMaterial);
+            orbit1.rotation.x = Math.PI / 2;
+            scene.add(orbit1);
+            orbits.push(orbit1);
+
+            const electron1 = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), electronMaterial);
+            electrons.push({ mesh: electron1, orbitRadius: orbit1Radius, speed: 0.025, angle: 0, orbit: orbit1 });
+            scene.add(electron1);
+
+            // Orbit 2
+            const orbit2Radius = 1.8;
+            const orbit2Geometry = new THREE.TorusGeometry(orbit2Radius, 0.02, 16, 100);
+            const orbit2 = new THREE.Mesh(orbit2Geometry, orbitMaterial);
+            orbit2.rotation.x = Math.PI / 2;
+            orbit2.rotation.y = Math.PI / 4; // Tilt
+            scene.add(orbit2);
+            orbits.push(orbit2);
+
+            const electron2 = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), electronMaterial);
+            electrons.push({ mesh: electron2, orbitRadius: orbit2Radius, speed: 0.02, angle: Math.PI / 2, orbit: orbit2 });
+            scene.add(electron2);
+
+            // Orbit 3
+            const orbit3Radius = 2.4;
+            const orbit3Geometry = new THREE.TorusGeometry(orbit3Radius, 0.02, 16, 100);
+            const orbit3 = new THREE.Mesh(orbit3Geometry, orbitMaterial);
+            orbit3.rotation.x = Math.PI / 2;
+            orbit3.rotation.z = Math.PI / 3; // Tilt
+            scene.add(orbit3);
+            orbits.push(orbit3);
+
+            const electron3 = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), electronMaterial);
+            electrons.push({ mesh: electron3, orbitRadius: orbit3Radius, speed: 0.015, angle: Math.PI, orbit: orbit3 });
+            scene.add(electron3);
+
+            // Pencahayaan untuk atom
+            const atomAmbientLight = new THREE.AmbientLight(0xffffff, 0.7);
+            scene.add(atomAmbientLight);
+            const atomPointLight = new THREE.PointLight(0xffffff, 0.5);
+            atomPointLight.position.set(0, 0, 5);
+            scene.add(atomPointLight);
+
+            camera.position.z = 3;
+
+            function animateAtom() {
+                requestAnimationFrame(animateAtom);
+
+                core.rotation.y += 0.008; // Rotasi inti lebih cepat
+
+                electrons.forEach(e => {
+                    e.angle += e.speed;
+                    const x = e.orbitRadius * Math.cos(e.angle);
+                    const y = e.orbitRadius * Math.sin(e.angle);
+
+                    // Apply electron position relative to its orbit's rotation
+                    const electronPosition = new THREE.Vector3(x, y, 0);
+                    electronPosition.applyQuaternion(e.orbit.quaternion);
+                    e.mesh.position.copy(electronPosition);
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            animateAtom();
+
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+        
+        // ==========================================================================
+        // FUNGSI FORM & PESAN
+        // ==========================================================================
+
+        // Fungsi untuk memilih paket harga
+        function selectPackage(packageType) {
+            document.getElementById('package').value = packageType;
+            // Scroll ke bagian order setelah memilih paket
+            gsap.to(window, {duration: 1.2, scrollTo: '#order', ease: "power3.out"});
+        }
+        
+        // Fungsi untuk memilih metode pembayaran
+        function selectPayment(method) {
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach(pm => pm.classList.remove('selected'));
+            
+            document.querySelector(`.payment-method[data-method="${method}"]`).classList.add('selected');
+            document.getElementById('payment-method').value = method;
+        }
+        
+        // Handler untuk submit form
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const packageType = document.getElementById('package').value;
+            const paymentMethod = document.getElementById('payment-method').value;
+            
+            // Validasi input
+            if (!name || !whatsapp || !email || !packageType || !paymentMethod) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Harap isi semua field yang wajib diisi!',
+                    customClass: {
+                        popup: 'swal2-popup-custom' // Custom class for styling
+                    }
+                });
+                return;
+            }
+            
+            // Validasi nomor WhatsApp (memperbolehkan +62, 62, atau 0 di awal)
+            const whatsappRegex = /^(?:\+62|62|0)8[1-9][0-9]{6,11}$/; // 7-12 digit setelah 08/628/+628
+            if (!whatsappRegex.test(whatsapp)) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Nomor WhatsApp tidak valid',
+                    text: 'Harap masukkan nomor WhatsApp Indonesia yang valid (contoh: 62823...).',
+                    customClass: {
+                        popup: 'swal2-popup-custom'
+                    }
+                });
+                return;
+            }
+            
+            // Validasi email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Email tidak valid',
+                    text: 'Harap masukkan alamat email yang valid.',
+                    customClass: {
+                        popup: 'swal2-popup-custom'
+                    }
+                });
+                return;
+            }
+            
+            // Tampilkan loader
+            document.getElementById('loader').classList.add('show');
+            
+            const now = new Date();
+            const formattedDate = now.toLocaleString('id-ID', {
+                day: '2-digit', month: 'long', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+            
+            const message = `✨ *PESANAN WEBSITE BARU!* ✨
+━━━━━━━━━━━━━━━━━━━━
+👤 *Nama:* ${name}
+📱 *WhatsApp:* ${whatsapp}
+✉️ *Email:* ${email}
+📦 *Paket:* ${packageType.toUpperCase()}
+💰 *Metode Pembayaran:* ${paymentMethod.toUpperCase()}
+🕒 *Waktu:* ${formattedDate}
+━━━━━━━━━━━━━━━━━━━━
+_Segera hubungi pelanggan untuk konfirmasi!_`;
+            
+            try {
+                const response = await axios.post(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'Markdown' // Menggunakan Markdown untuk format teks
+                });
+                
+                document.getElementById('loader').classList.remove('show');
+                
+                if (response.data.ok) {
+                    document.getElementById('successMessage').classList.add('show');
+                    document.getElementById('order-form').reset();
+                    document.querySelectorAll('.payment-method').forEach(pm => pm.classList.remove('selected'));
+                } else {
+                    throw new Error('Telegram API error: ' + (response.data.description || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+                document.getElementById('loader').classList.remove('show');
+                
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Terjadi Kesalahan',
+                    text: 'Pesanan gagal dikirim. Silakan coba lagi atau hubungi saya langsung via WhatsApp. Detail: ' + error.message,
+                    customClass: {
+                        popup: 'swal2-popup-custom'
+                    }
+                });
+            }
+        }
+        
+        // Fungsi untuk menutup pesan sukses
+        function closeSuccessMessage() {
+            document.getElementById('successMessage').classList.remove('show');
+        }
+        
+        // ==========================================================================
+        // FUNGSI MUAT KONTEN DINAMIS
+        // ==========================================================================
+
+        // Muat item portofolio dari array projects
+        function loadPortfolioItems() {
+            const portfolioContainer = document.getElementById('portfolio-container');
+            if (!portfolioContainer) return;
+            
+            const validProjects = projects.filter(project => 
+                project.thumbnail && project.thumbnail.trim() !== '' && project.title && project.title.trim() !== ''
+            );
+            
+            if (validProjects.length === 0) {
+                portfolioContainer.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <p class="lead text-muted">Proyek-proyek terbaru akan segera ditampilkan di sini. Nantikan!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let portfolioHTML = '';
+            
+            validProjects.forEach(project => {
+                portfolioHTML += `
+                    <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up">
+                        <div class="project-card">
+                            <img src="${project.thumbnail}" alt="${project.title}" class="project-image">
+                            <div class="project-overlay">
+                                <h4 class="project-title">${project.title}</h4>
+                                ${project.link && project.link !== '#' ? `<a href="${project.link}" target="_blank" class="preview-button">Lihat Proyek</a>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            portfolioContainer.innerHTML = portfolioHTML;
+            
+            // Re-inisialisasi tilt effect pada kartu proyek yang baru dimuat
+            setTimeout(() => {
+                $('.project-card').tilt({
+                    scale: 1.07,
+                    glare: true,
+                    maxGlare: 0.3,
+                    perspective: 1200,
+                    speed: 800,
+                    transition: true,
+                    axis: null
+                });
+            }, 100);
+        }
+        
+        // Muat sertifikat dari array certificates
+        function loadCertificates() {
+            const certificatesContainer = document.getElementById('certificates-container');
+            if (!certificatesContainer) return;
+            
+            const validCertificates = certificates.filter(cert => 
+                cert && cert.trim() !== ''
+            );
+            
+            if (validCertificates.length === 0) {
+                certificatesContainer.innerHTML = `
+                    <div class="swiper-slide text-center py-5">
+                        <p class="lead text-muted">Sertifikat akan segera ditampilkan di sini. Tetap terhubung!</p>
+                    </div>
+                `;
+                // Hide swiper navigation if no certificates
+                document.querySelector('.certificate-swiper .swiper-button-next').style.display = 'none';
+                document.querySelector('.certificate-swiper .swiper-button-prev').style.display = 'none';
+                document.querySelector('.certificate-swiper .swiper-pagination').style.display = 'none';
+                return;
+            }
+            
+            let certificatesHTML = '';
+            
+            validCertificates.forEach(cert => {
+                certificatesHTML += `
+                    <div class="swiper-slide">
+                        <div class="certificate-slide">
+                            <a href="${cert}" data-lightbox="certificates" data-title="Sertifikat Keahlian">
+                                <img src="${cert}" alt="Certificate" class="certificate-image">
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            certificatesContainer.innerHTML = certificatesHTML;
+            
+            // Re-inisialisasi swiper (penting jika konten dimuat setelah DOMContentLoaded)
+            const certSwiper = new Swiper('.certificate-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                loop: true,
+                autoplay: {
+                    delay: 3500,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                breakpoints: {
+                    640: { slidesPerView: 2, spaceBetween: 40 },
+                    1024: { slidesPerView: 3, spaceBetween: 50 },
+                }
+            });
+            
+            // Re-inisialisasi tilt effect pada slide sertifikat yang baru dimuat
+            setTimeout(() => {
+                $('.certificate-slide').tilt({
+                    scale: 1.07,
+                    glare: true,
+                    maxGlare: 0.3,
+                    perspective: 1200,
+                    speed: 800,
+                    transition: true,
+                    axis: null
+                });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
